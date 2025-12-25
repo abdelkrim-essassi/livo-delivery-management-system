@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des Produits</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- Include Navbar -->
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="container">
+    <!-- Title & Button -->
+    <div class="page-header">
+        <h2 class="page-title">Liste des Produits</h2>
+        <a th:href="@{/admin/produits/form}" class="btn btn-primary">
+            + Ajouter un Produit
+        </a>
+    </div>
+
+    <!-- Card -->
+    <div class="card">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Description</th>
+                <th>Prix</th>
+                <th style="text-align: center;">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="produit : ${produits}">
+                <td th:text="${produit.id}"></td>
+                <td th:text="${produit.nom}"></td>
+                <td th:text="${produit.description}"></td>
+                <td th:text="${produit.prix}"></td>
+                <td style="text-align: center;">
+                    <a class="button edit"
+                       th:href="@{/admin/produits/form/{id}(id=${produit.id})}">
+                        Modifier
+                    </a>
+
+                    <a class="button delete"
+                       th:href="@{/admin/produits/delete/{id}(id=${produit.id})}"
+                       onclick="return confirm('Voulez-vous vraiment supprimer ce produit ?');">
+                        Supprimer
+                    </a>
+                </td>
+            </tr>
+
+            <tr th:if="${produits == null or #lists.isEmpty(produits)}">
+                <td colspan="5" style="text-align: center; color: #6c757d;">
+                    Aucun produit trouvé
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

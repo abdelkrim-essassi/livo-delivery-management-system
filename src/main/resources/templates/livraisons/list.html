@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des Livraisons</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- Include Navbar -->
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="container">
+    <!-- Title & Button -->
+    <div class="page-header">
+        <h2 class="page-title">Liste des Livraisons</h2>
+        <a th:href="@{/admin/livraisons/form}" class="btn btn-primary">+ Ajouter une Livraison</a>
+    </div>
+
+    <!-- Card -->
+    <div class="card">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Montant</th>
+                <th>Client</th>
+                <th>Livreur</th>
+                <th style="text-align: center;">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="l : ${livraisons}">
+                <td th:text="${l.id}"></td>
+                <td th:text="${l.dateLivraison}"></td>
+                <td>
+                    <span class="status-badge"
+                          th:classappend="${l.status == 'Livrée'} ? 'status-delivered' :
+                                         (${l.status == 'En cours'} ? 'status-progress' : 'status-pending')"
+                          th:text="${l.status}"></span>
+                </td>
+                <td th:text="${l.montant} + ' DT'"></td>
+                <td th:text="${l.client.nom}"></td>
+                <td th:text="${l.livreur.nom}"></td>
+                <td style="text-align: center;">
+                    <a th:href="@{/admin/livraisons/form/{id}(id=${l.id})}" class="button edit">Modifier</a>
+                    <a th:href="@{/admin/livraisons/delete/{id}(id=${l.id})}" class="button delete"
+                       onclick="return confirm('Supprimer cette livraison ?')">Supprimer</a>
+                </td>
+            </tr>
+            <tr th:if="${livraisons == null or #lists.isEmpty(livraisons)}">
+                <td colspan="7" style="text-align: center; color: #6c757d;">Aucune livraison trouvée</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

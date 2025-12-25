@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${livraison.id != null} ? 'Modifier Livraison' : 'Ajouter Livraison'">Livraison Form</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- Include Navbar -->
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="container">
+    <div class="card form-card">
+        <h2 th:text="${livraison.id != null} ? 'Modifier Livraison' : 'Ajouter Livraison'">Formulaire Livraison</h2>
+
+        <form th:action="@{/admin/livraisons/save}" th:object="${livraison}" method="post">
+            <input type="hidden" th:field="*{id}" />
+
+            <div class="form-group">
+                <label for="dateLivraison">Date de livraison:</label>
+                <input type="date" id="dateLivraison" th:field="*{dateLivraison}" required />
+            </div>
+
+            <div class="form-group">
+                <label for="status">Status:</label>
+                <select id="status" th:field="*{status}" required>
+                    <option value="">-- Sélectionner un status --</option>
+                    <option value="En attente">En attente</option>
+                    <option value="En cours">En cours</option>
+                    <option value="Livrée">Livrée</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="montant">Montant (DT):</label>
+                <input type="number"
+                       id="montant"
+                       th:field="*{montant}"
+                       step="0.01"
+                       min="0"
+                       placeholder="0.00"
+                       required
+                       onkeydown="return event.key !== '-'"
+                       oninvalid="this.setCustomValidity('Le montant ne peut pas être négatif')"
+                       oninput="this.setCustomValidity('')" />
+            </div>
+
+            <div class="form-group">
+                <label for="adresseLivraison">Adresse de livraison:</label>
+                <input type="text" id="adresseLivraison" th:field="*{adresseLivraison}" placeholder="Adresse complète" required />
+            </div>
+
+            <div class="form-group">
+                <label for="client">Client:</label>
+                <select id="client" th:field="*{client.id}" required>
+                    <option value="">-- Sélectionner un client --</option>
+                    <option th:each="c : ${clients}"
+                            th:value="${c.id}"
+                            th:text="${c.nom}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="livreur">Livreur:</label>
+                <select id="livreur" th:field="*{livreur.id}" required>
+                    <option value="">-- Sélectionner un livreur --</option>
+                    <option th:each="l : ${livreurs}"
+                            th:value="${l.id}"
+                            th:text="${l.nom + ' ' + l.prenom}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="produits">Produits (maintenez Ctrl/Cmd pour sélectionner plusieurs):</label>
+                <select id="produits" name="produitIds" multiple class="select-multiple">
+                    <option th:each="p : ${produits}"
+                            th:value="${p.id}"
+                            th:text="${p.nom + ' - ' + p.prix + ' DT'}"
+                            th:selected="${livraison.produits != null && #lists.contains(livraison.produits, p)}">
+                    </option>
+                </select>
+                <small class="form-hint">Maintenez Ctrl (Windows) ou Cmd (Mac) pour sélectionner plusieurs produits</small>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+                <a th:href="@{/admin/livraisons}" class="btn btn-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

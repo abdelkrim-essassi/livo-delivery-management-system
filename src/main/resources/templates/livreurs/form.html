@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${livreur.id != null} ? 'Modifier Livreur' : 'Ajouter Livreur'">Livreur Form</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- Include Navbar -->
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="container">
+    <div class="card form-card">
+        <h2 th:text="${livreur.id != null} ? 'Modifier Livreur' : 'Ajouter Livreur'">Formulaire Livreur</h2>
+
+        <form th:action="@{/admin/livreurs/save}" th:object="${livreur}" method="post">
+            <input type="hidden" th:field="*{id}" />
+
+            <div class="form-group">
+                <label for="nom">Nom:</label>
+                <input type="text" id="nom" th:field="*{nom}" placeholder="Nom du livreur" required />
+            </div>
+
+            <div class="form-group">
+                <label for="prenom">Prénom:</label>
+                <input type="text" id="prenom" th:field="*{prenom}" placeholder="Prénom du livreur" required />
+            </div>
+
+            <div class="form-group">
+                <label for="telephone">Téléphone:</label>
+                <input type="tel"
+                       id="telephone"
+                       th:field="*{telephone}"
+                       placeholder="Ex: 12345678"
+                       required
+                       pattern="[0-9]{8}"
+                       maxlength="8"
+                       inputmode="numeric"
+                       onkeydown="return event.key !== '-'"
+                       oninvalid="this.setCustomValidity('Le numéro de téléphone doit contenir exactement 8 chiffres')"
+                       oninput="this.setCustomValidity('')" />
+            </div>
+
+            <div class="form-group">
+                <label for="vehicule">Véhicule:</label>
+                <input type="text" id="vehicule" th:field="*{vehicule}" placeholder="Type de véhicule" required />
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+                <a th:href="@{/admin/livreurs}" class="btn btn-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

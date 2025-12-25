@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des Livraisons</title>
+    <link rel="stylesheet" th:href="@{/css/style2.css}">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+    <div class="logo">LIVO</div>
+    <div class="nav-links">
+        <a th:href="@{/}" class="active">Accueil</a>
+        <a th:href="@{/login}">Login</a>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero"
+         th:style="'background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url(' + @{/images/image3.jpg} + ') no-repeat center center/cover;'">
+    <h1>Bienvenue sur votre système de gestion des livraisons</h1>
+    <p>Suivez vos livraisons en temps réel et améliorez votre productivité</p>
+    <button class="btn-scroll" onclick="document.getElementById('features').scrollIntoView({ behavior: 'smooth' })">
+        Voir les fonctionnalités
+    </button>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="features-section">
+    <h2 style="text-align:center; margin-bottom: 40px;">Fonctionnalités principales</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <h3>Suivi en temps réel</h3>
+            <p>Visualisez l'état de vos livraisons instantanément.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Gestion des livreurs</h3>
+            <p>Attribuez facilement les commandes aux livreurs disponibles.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Notifications automatiques</h3>
+            <p>Recevez des alertes pour chaque étape de la livraison.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Rapports détaillés</h3>
+            <p>Analysez les performances et optimisez vos processus.</p>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

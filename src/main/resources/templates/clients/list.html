@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des Clients</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- Include Navbar -->
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="container">
+    <!-- Title & Button -->
+    <div class="page-header">
+        <h2 class="page-title">Liste des Clients</h2>
+        <a th:href="@{/admin/clients/form}" class="btn btn-primary">+ Ajouter un Client</a>
+    </div>
+
+    <!-- Card -->
+    <div class="card">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Adresse</th>
+                <th>Téléphone</th>
+                <th style="text-align: center;">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="client : ${clients}">
+                <td th:text="${client.id}"></td>
+                <td th:text="${client.nom}"></td>
+                <td th:text="${client.adresse}"></td>
+                <td th:text="${client.telephone}"></td>
+                <td style="text-align: center;">
+                    <a th:href="@{/admin/clients/form/{id}(id=${client.id})}" class="button edit">Modifier</a>
+                    <a th:href="@{/admin/clients/delete/{id}(id=${client.id})}" class="button delete"
+                       onclick="return confirm('Supprimer ce client ?')">Supprimer</a>
+                </td>
+            </tr>
+            <tr th:if="${clients == null or #lists.isEmpty(clients)}">
+                <td colspan="5" style="text-align: center; color: #6c757d;">Aucun client trouvé</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liste des Livreurs</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- Include Navbar -->
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="container">
+  <!-- Title & Button -->
+  <div class="page-header">
+    <h2 class="page-title">Liste des Livreurs</h2>
+    <a th:href="@{/admin/livreurs/form}" class="btn btn-primary">+ Ajouter un Livreur</a>
+  </div>
+
+  <!-- Card -->
+  <div class="card">
+    <table>
+      <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Prénom</th>
+        <th>Téléphone</th>
+        <th>Véhicule</th>
+        <th style="text-align: center;">Actions</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="l : ${livreurs}">
+        <td th:text="${l.id}"></td>
+        <td th:text="${l.nom}"></td>
+        <td th:text="${l.prenom}"></td>
+        <td th:text="${l.telephone}"></td>
+        <td th:text="${l.vehicule}"></td>
+        <td style="text-align: center;">
+          <a th:href="@{/admin/livreurs/form/{id}(id=${l.id})}" class="button edit">Modifier</a>
+          <a th:href="@{/admin/livreurs/delete/{id}(id=${l.id})}" class="button delete"
+             onclick="return confirm('Supprimer ce livreur ?')">Supprimer</a>
+        </td>
+      </tr>
+      <tr th:if="${livreurs == null or #lists.isEmpty(livreurs)}">
+        <td colspan="6" style="text-align: center; color: #6c757d;">Aucun livreur trouvé</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</body>
+</html>
